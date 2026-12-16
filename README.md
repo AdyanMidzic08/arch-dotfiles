@@ -2,9 +2,9 @@
 
 A Hyprland desktop whose colors follow the wallpaper: bar, dock, widgets, terminal, launcher, VS Code and more change together.
 
-[![Demo (double speed)](assets/preview.webp)](assets/demo.mp4)
+![Demo (double speed)](assets/preview.webp)
 
-**[▶ Watch the full demo video](assets/demo.mp4)**
+The preview runs at double speed. [Download the full video](assets/demo.mp4?raw=true) (80 s, 4.5 MB).
 
 ![Desktop](assets/desktop.jpg)
 
