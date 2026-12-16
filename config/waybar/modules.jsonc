@@ -1,0 +1,149 @@
+{
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "rofi -show drun -show-icons",
+        "on-click-right": "bash ~/.config/hypr/scripts/keybinds.sh"
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "format-icons": {
+            "active": "",
+            "urgent": "",
+            "empty": "",
+            "default": ""
+        }
+    },
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 35,
+        "separate-outputs": true,
+        "rewrite": {
+            "^$": "  Desktop"
+        }
+    },
+    "custom/spotify": {
+        "exec": "playerctl -p spotify metadata --format '{{artist}} - {{title}}' 2>/dev/null || echo 'Nothing playing'",
+        "interval": 2,
+        "format": "󰓇  {}",
+        "max-length": 45,
+        "on-click": "playerctl -p spotify play-pause",
+        "on-click-right": "playerctl -p spotify next",
+        "on-click-middle": "playerctl -p spotify previous",
+        "tooltip": true
+    },
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory",
+            "temperature"
+        ]
+    },
+    "cpu": {
+        "format": "󰍛 {usage}%",
+        "interval": 2,
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh system"
+    },
+    "memory": {
+        "format": "󰘚 {}%",
+        "interval": 5,
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+    },
+    "temperature": {
+        "format": " {temperatureC}°",
+        "critical-threshold": 80,
+        "interval": 5
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
+        "format-icons": {
+            "headphone": "󰋋",
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
+            ]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "󰖩 {essid}",
+        "format-ethernet": "󰈀 LAN",
+        "format-disconnected": "󰖪 Offline",
+        "tooltip-format": "{ifname} · {ipaddr}\n {bandwidthDownBytes}   {bandwidthUpBytes}",
+        "interval": 3,
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh network",
+        "on-click-right": "nm-connection-editor"
+    },
+    "clock": {
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh dashboard",
+        "format": "  {:%H:%M}",
+        "format-alt": "  {:%d.%m.%Y}",
+        "locale": "de_DE.UTF-8",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+                "weeks": "<span color='#6c7086'>W{}</span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+    "custom/recording": {
+        "exec": "bash ~/.config/hypr/scripts/record.sh status",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 8,
+        "on-click": "bash ~/.config/hypr/scripts/record.sh"
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚<span foreground='#f38ba8'><sup></sup></span>",
+            "none": "󰂚",
+            "dnd-notification": "󰂛<span foreground='#f38ba8'><sup></sup></span>",
+            "dnd-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "~/.config/waybar/power-menu.sh"
+    },
+    "clock#compact": {
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh dashboard",
+        "format": "  {:%H:%M}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+                "weeks": "<span color='#6c7086'>W{}</span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        }
+    }
+}

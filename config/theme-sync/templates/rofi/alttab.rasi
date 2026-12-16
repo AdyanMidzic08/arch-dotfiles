@@ -1,0 +1,80 @@
+/* Alt+Tab Switcher — Catppuccin Mocha (mauve) */
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "JetBrainsMono Nerd Font 10";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+* {
+    base:     #1e1e2eE6;
+    surface0: #313244;
+    surface1: #45475a;
+    overlay:  #6c7086;
+    subtext:  #a6adc8;
+    text:     #cdd6f4;
+    mauve:    #cba6f7;
+    lavender: #b4befe;
+    background-color: transparent;
+    text-color: @text;
+}
+
+window {
+    location: center;
+    anchor: center;
+    border: 2px;
+    border-color: @mauve;
+    border-radius: 20px;
+    background-color: @base;
+    padding: 18px;
+}
+
+mainbox { spacing: 12px; children: [ textbox-title, listview ]; }
+
+textbox-title {
+    expand: false;
+    content: "󰕰  Switch windows";
+    text-color: @mauve;
+    horizontal-align: 0.5;
+    font: "JetBrainsMono Nerd Font Bold 11";
+}
+
+listview {
+    layout: vertical;
+    lines: 1;
+    spacing: 10px;
+    fixed-height: true;
+    fixed-columns: true;
+    scrollbar: false;
+    cycle: true;
+    flow: horizontal;
+}
+
+element {
+    orientation: vertical;
+    width: 150px;
+    padding: 16px 10px 12px 10px;
+    spacing: 10px;
+    border: 2px;
+    border-radius: 16px;
+    border-color: transparent;
+    background-color: @surface0;
+    children: [ element-icon, element-text ];
+}
+element selected {
+    background-color: @surface1;
+    border-color: @mauve;
+}
+element-icon {
+    size: 64px;
+    horizontal-align: 0.5;
+}
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    lines: 2;
+    text-color: @subtext;
+}
+element-text selected { text-color: @text; }

@@ -1,0 +1,6 @@
+{
+  "sakura":     ["pixel-01.mp4", "pixel-02.mp4", "pixel-05.mp4", "anime-25.mp4"],
+  "purple":       ["pixel-03.mp4", "pixel-06.mp4", "pixel-07.mp4"],
+  "neon":       ["pixel-10.mp4", "pixel-12.mp4", "pixel-09.mp4"],
+  "catppuccin": ["pixel-04.mp4", "pixel-08.mp4", "pixel-11.mp4"]
+}

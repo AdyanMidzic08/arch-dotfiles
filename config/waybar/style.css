@@ -1,0 +1,105 @@
+/* Catppuccin Mocha */
+@define-color base     #141f18;
+@define-color mantle   #0f1712;
+@define-color crust    #0b110d;
+@define-color surface0 #243329;
+@define-color surface1 #35483c;
+@define-color overlay0 #5e7868;
+@define-color text     #dbebe1;
+@define-color subtext  #a0bfac;
+@define-color mauve    #79f6a7;
+@define-color blue     #79ddf6;
+@define-color sapphire #61ebf5;
+@define-color green    #a6e3a1;
+@define-color yellow   #f9e2af;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+@define-color pink     #aff3d4;
+@define-color teal     #98bae7;
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* Every group is a floating "pill" */
+#custom-launcher, #workspaces, #window, #custom-spotify, #system,
+#pulseaudio, #network, #clock, #clock.compact, #tray, #custom-notification, #custom-power {
+    background: alpha(@base, 0.88);
+    border: 1px solid alpha(@surface1, 0.6);
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 2px 0;
+}
+
+window#waybar.empty #window { background: transparent; border-color: transparent; }
+
+#custom-launcher {
+    color: @blue;
+    font-size: 18px;
+    padding: 0 14px 0 12px;
+}
+#custom-launcher:hover { color: @mauve; }
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+    color: @overlay0;
+    background: transparent;
+    padding: 0 7px;
+    border-radius: 9px;
+    transition: all 0.3s cubic-bezier(.55,-0.68,.48,1.68);
+}
+#workspaces button.active {
+    color: @mauve;
+    padding: 0 14px;
+}
+#workspaces button.urgent { color: @red; }
+#workspaces button:hover { color: @text; background: alpha(@surface0, 0.7); }
+
+#window { color: @subtext; }
+
+#custom-spotify { color: @green; padding: 0 16px; }
+
+#system { padding: 0 6px; }
+#cpu        { color: @blue;  padding: 0 6px; }
+#memory     { color: @mauve; padding: 0 6px; }
+#temperature { color: @teal; padding: 0 6px; }
+#temperature.critical { color: @red; }
+
+#pulseaudio       { color: @peach; }
+#pulseaudio.muted { color: @overlay0; }
+#network          { color: @sapphire; }
+#network.disconnected { color: @red; }
+#clock, #clock.compact { color: @pink; }
+#custom-notification { color: @yellow; padding: 0 13px; }
+#custom-power     { color: @red; padding: 0 14px 0 12px; }
+#custom-power:hover { background: @red; color: @crust; }
+
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+tooltip {
+    background: @base;
+    border: 1px solid @mauve;
+    border-radius: 10px;
+}
+tooltip label { color: @text; padding: 4px; }
+
+#tray.empty { background: transparent; border-color: transparent; padding: 0; margin: 0; }
+
+/* Screen recording (ALT + O) */
+#custom-recording.idle { padding: 0; margin: 0; min-width: 0; }
+#custom-recording.rec {
+    background: @red; color: @crust; font-weight: bold;
+    padding: 0 12px; border-radius: 12px;
+    animation: rec-blink 1s ease-in-out infinite alternate;
+}
+@keyframes rec-blink { from { opacity: 1; } to { opacity: 0.6; } }

@@ -1,0 +1,89 @@
+* {
+    background-color: #1e1e2e;
+    text-color: #cdd6f4;
+    border-color: #45475a;
+}
+
+window {
+    width: 1050px;
+    border: 1px;
+    border-color: #cba6f7;
+    border-radius: 16px;
+    background-color: #1e1e2e;
+    padding: 22px;
+}
+
+mainbox {
+    background-color: #1e1e2e;
+    spacing: 18px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: #313244;
+    border: 1px;
+    border-color: #cba6f7;
+    border-radius: 10px;
+    padding: 14px;
+    spacing: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: #cba6f7;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+entry {
+    background-color: transparent;
+    text-color: #cdd6f4;
+    placeholder: "Search wallpapers...";
+    placeholder-color: #6c7086;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+listview {
+    columns: 3;
+    lines: 2;
+    flow: horizontal;
+    fixed-columns: true;
+    fixed-height: true;
+    spacing: 14px;
+    background-color: transparent;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    padding: 12px;
+    spacing: 10px;
+    border: 1px;
+    border-color: #45475a;
+    border-radius: 12px;
+    background-color: #313244;
+    children: [ element-icon, element-text ];
+}
+
+element selected {
+    background-color: #45475a;
+    border-color: #cba6f7;
+}
+
+element-icon {
+    size: 245px;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+    text-color: #cdd6f4;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+element selected element-text {
+    text-color: #cba6f7;
+}

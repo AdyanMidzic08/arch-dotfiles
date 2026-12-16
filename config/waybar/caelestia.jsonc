@@ -1,0 +1,60 @@
+// Left bar in the Caelestia look (scripts/look.sh). Modules come from modules.jsonc, only the vertical variants are here.
+{
+    "layer": "top",
+    "position": "left",
+    "width": 46, // = BAR in widgets/caelestia.py
+    "spacing": 4,
+    "include": ["~/.config/waybar/modules.jsonc", "~/.config/waybar/workspace-names.json"],
+    "modules-left": ["custom/launcher", "hyprland/workspaces#named"],
+    "modules-center": ["hyprland/window"],
+    "modules-right": ["tray", "custom/recording", "clock", "group/status", "custom/power"],
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "bash ~/.config/hypr/scripts/look.sh launcher",
+        "on-click-right": "bash ~/.config/hypr/scripts/keybinds.sh"
+    },
+    // Names are set with ALT+SHIFT+E (scripts/ws-name.sh); deliberately no "active" icon, it would hide the name
+    "hyprland/workspaces#named": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "persistent-workspaces": { "*": 5 },
+        "format-icons": { "empty": "", "default": "" }
+    },
+    "hyprland/window": {
+        "format": "{}",
+        "rotate": 270,
+        "max-length": 45,
+        "separate-outputs": true,
+        "rewrite": { "^$": "󰍹  Desktop" }
+    },
+    "clock": {
+        "format": "󰃭\n{:%H\n%M}",
+        "format-alt": "󰃭\n{:%H\n%M}", // otherwise a click switches to the wide date from modules.jsonc
+        "justify": "center",
+        "tooltip": false,
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh dashboard"
+    },
+    "group/status": {
+        "orientation": "vertical",
+        "modules": ["pulseaudio", "network", "custom/notification"]
+    },
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
+        "tooltip-format": "{volume}% · {desc}",
+        "scroll-step": 5,
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh media",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+    "network": {
+        "format-wifi": "󰖩",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format": "{ifname} · {ipaddr}",
+        "interval": 5,
+        "on-click": "bash ~/.config/hypr/scripts/panel.sh network",
+        "on-click-right": "nm-connection-editor"
+    }
+}

@@ -1,0 +1,109 @@
+# Catppuccin Mocha · Powerline prompt
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = "mocha"
+add_newline = true
+
+format = """
+[](mauve)$os$username[](bg:peach fg:mauve)$directory[](fg:peach bg:yellow)$git_branch$git_status\
+[](fg:yellow bg:green)$c$rust$golang$nodejs$python$java$lua\
+[](fg:green bg:sapphire)$cmd_duration[](fg:sapphire)
+$character"""
+
+right_format = "$time"
+
+[os]
+disabled = false
+style = "bg:mauve fg:crust"
+format = "[$symbol]($style)"
+[os.symbols]
+Arch = "󰣇 "
+
+[username]
+show_always = true
+style_user = "bg:mauve fg:crust"
+format = "[ $user ]($style)"
+
+[directory]
+style = "bg:peach fg:crust"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Projects" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:yellow fg:crust"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:yellow fg:crust"
+format = "[($all_status$ahead_behind )]($style)"
+
+[nodejs]
+symbol = ""
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+[python]
+symbol = ""
+format = "[ $symbol( $version)(\\($virtualenv\\)) ](fg:crust bg:green)"
+[rust]
+symbol = ""
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+[golang]
+symbol = ""
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+[c]
+symbol = " "
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+[java]
+symbol = " "
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+[lua]
+symbol = " "
+format = "[ $symbol( $version) ](fg:crust bg:green)"
+
+[cmd_duration]
+min_time = 1000
+format = "[  $duration ](fg:crust bg:sapphire)"
+
+[time]
+disabled = false
+time_format = "%H:%M"
+format = "[ $time](overlay0)"
+
+[character]
+success_symbol = "[❯](bold mauve)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[palettes.mocha]
+rosewater = "#dbf5e5"
+flamingo = "#c8efd6"
+pink = "#aff3d4"
+mauve = "#79f6a7"
+red = "#f38ba8"
+maroon = "#eba0ac"
+peach = "#fab387"
+yellow = "#f9e2af"
+green = "#a6e3a1"
+teal = "#98bae7"
+sky = "#96d4f3"
+sapphire = "#61ebf5"
+blue = "#79ddf6"
+lavender = "#a4efdf"
+text = "#dbebe1"
+subtext1 = "#b9d0c1"
+subtext0 = "#a0bfac"
+overlay2 = "#87a191"
+overlay1 = "#708f7c"
+overlay0 = "#5e7868"
+surface2 = "#445c4d"
+surface1 = "#35483c"
+surface0 = "#243329"
+base = "#141f18"
+mantle = "#0f1712"
+crust = "#0b110d"

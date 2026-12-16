@@ -1,0 +1,69 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "control-center-margin-top": 10,
+  "control-center-margin-right": 14,
+  "control-center-margin-bottom": 14,
+  "control-center-width": 420,
+  "notification-window-width": 400,
+  "timeout": 6,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "notification-icon-size": 48,
+  "image-visibility": "when-available",
+  "widgets": [
+    "title",
+    "dnd",
+    "buttons-grid",
+    "mpris",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear all"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "mpris": {
+      "image-size": 72,
+      "image-radius": 10
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "󰖩",
+          "command": "nm-connection-editor"
+        },
+        {
+          "label": "󰂯",
+          "command": "blueman-manager"
+        },
+        {
+          "label": "󰕾",
+          "command": "pavucontrol"
+        },
+        {
+          "label": "󰄀",
+          "command": "bash -c 'swaync-client -cp; sleep 0.4; ~/.config/hypr/scripts/screenshot.sh region'"
+        },
+        {
+          "label": "󰑋",
+          "command": "bash -c 'swaync-client -cp; sleep 0.4; ~/.config/hypr/scripts/record.sh'"
+        },
+        {
+          "label": "󰌾",
+          "command": "bash -c 'swaync-client -cp; hyprlock'"
+        },
+        {
+          "label": "⏻",
+          "command": "bash -c 'swaync-client -cp; ~/.config/waybar/power-menu.sh'"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# CYBERPUNK DASHBOARD
+layout splits
+
+# TOP LEFT
+launch --var window=left --title=FASTFETCH sh -c 'exec bash ~/.config/hypr/scripts/fastfetch-live.sh'
+
+# TOP RIGHT - CLOCK
+launch --location=vsplit --title=CLOCK peaclock
+
+# BOTTOM RIGHT - DIRECTLY BELOW THE CLOCK
+launch --location=hsplit --title=CAVA sh -c "exec bash $HOME/.config/hypr/scripts/cava-auto.sh"
+
+# BACK TO THE LEFT
+focus_matching_window var:window=left
+
+# BOTTOM LEFT - MATRIX
+launch --location=hsplit --title=CMATRIX cmatrix -C blue -b -u 5

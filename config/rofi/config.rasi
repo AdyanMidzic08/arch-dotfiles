@@ -1,0 +1,77 @@
+configuration {
+    modi: "drun,run,window,filebrowser";
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    display-drun: " ";
+    display-run: " ";
+    display-window: " ";
+    display-filebrowser: " ";
+    drun-display-format: "{name}";
+    font: "JetBrainsMono Nerd Font 12";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
+
+* {
+    base:     #141f18F0;
+    mantle:   #0f1712;
+    surface0: #243329;
+    surface1: #35483c;
+    overlay:  #5e7868;
+    text:     #dbebe1;
+    mauve:    #79f6a7;
+    blue:     #79ddf6;
+    crust:    #0b110d;
+    red:      #f38ba8;
+
+    background-color: transparent;
+    text-color: @text;
+}
+
+window {
+    width: 620px;
+    border: 2px;
+    border-color: @mauve;
+    border-radius: 16px;
+    background-color: @base;
+}
+
+mainbox { padding: 18px; spacing: 14px; children: [ inputbar, mode-switcher, listview ]; }
+
+inputbar {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: @surface0;
+    spacing: 10px;
+    text-color: @text;
+    children: [ prompt, entry ];
+}
+prompt { text-color: @mauve; }
+textbox-prompt-colon { text-color: @mauve; }
+entry { placeholder: "Search..."; placeholder-color: @overlay; cursor: text; text-color: @text; }
+
+mode-switcher { spacing: 8px; }
+button {
+    padding: 6px;
+    border-radius: 10px;
+    background-color: @mantle;
+    text-color: @overlay;
+}
+button selected { background-color: @surface0; text-color: @mauve; }
+
+listview { lines: 7; spacing: 4px; scrollbar: false; fixed-height: false; }
+
+element { padding: 10px 12px; border-radius: 10px; spacing: 12px; }
+element normal.normal, element alternate.normal,
+element normal.active, element alternate.active { background-color: transparent; text-color: @text; }
+element normal.urgent, element alternate.urgent { text-color: @red; }
+element selected.normal, element selected.active {
+    background-color: @mauve;
+    text-color: @crust;
+}
+element-icon { size: 26px; vertical-align: 0.5; }
+element-text { vertical-align: 0.5; text-color: inherit; }
+
+message { padding: 10px; border-radius: 10px; background-color: @surface0; }
+textbox { text-color: @text; }

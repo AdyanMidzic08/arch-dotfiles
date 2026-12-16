@@ -1,0 +1,32 @@
+/* Caelestia look. Colors come from style.css (Theme-Sync), this is only the shape. */
+@import url("style.css");
+
+* { font-family: "Rubik", "JetBrainsMono Nerd Font Propo"; }
+window#waybar { background: @base; }
+
+#custom-launcher, #workspaces, #window, #pulseaudio, #network, #clock, #tray,
+#custom-notification, #custom-power, window#waybar.empty #window {
+    background: transparent;
+    border: none;
+    border-radius: 16px;
+    padding: 4px 0;
+    margin: 0 6px;
+}
+#custom-launcher { color: @mauve; font-size: 22px; margin-top: 10px; }
+
+#workspaces, #status { background: @surface0; border-radius: 17px; margin: 4px 6px; padding: 4px 0; }
+#workspaces button { padding: 5px 0; margin: 1px 4px; border-radius: 13px; min-width: 0; }
+#workspaces button.active { background: @mauve; color: @crust; padding: 12px 0; }
+#workspaces button.active label { color: @crust; }
+
+#workspaces button label { font-size: 10px; }
+
+#window { color: @mauve; font-weight: 500; }
+#clock { color: @pink; font-size: 15px; font-weight: 700; }
+#pulseaudio, #network, #custom-notification { font-size: 16px; padding: 5px 0; margin: 0; }
+#custom-power { font-size: 17px; padding: 6px 0; margin-bottom: 12px; }
+#custom-recording.rec { padding: 8px 0; margin: 0 6px; }
+/* waybar left-aligns custom modules → center the icon with padding */
+#custom-launcher { padding-left: 8px; }
+#custom-notification { padding-left: 11px; }
+#custom-power { padding-left: 10px; }

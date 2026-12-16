@@ -1,0 +1,22 @@
+/* Launcher in the Caelestia look: grows out of the bottom frame, search at the bottom. Colors from config.rasi (Theme-Sync). */
+@import "config.rasi"
+
+configuration {
+    drun-display-format: "<span weight='600'>{name}</span>\n<span size='small' alpha='60%'>[{comment}]</span>";
+}
+* { font: "Rubik 11"; }
+window {
+    location: south;
+    anchor: south;
+    width: 560px;
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    background-color: @base;
+}
+mainbox { padding: 16px 16px 20px 16px; spacing: 12px; children: [ listview, inputbar ]; }
+listview { lines: 7; spacing: 2px; fixed-height: true; }
+element { padding: 8px 14px; border-radius: 14px; spacing: 16px; }
+element selected.normal, element selected.active { background-color: @surface0; text-color: @text; }
+element-icon { size: 32px; }
+inputbar { border-radius: 22px; background-color: @surface0; padding: 12px 18px; }
+entry { placeholder: "Search apps …"; }
